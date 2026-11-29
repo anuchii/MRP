@@ -2,7 +2,6 @@ package at.anaflorea.presentation.server;
 
 import com.sun.net.httpserver.HttpServer;
 
-import java.awt.*;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
@@ -31,5 +30,13 @@ public class MrpServer {
 
     public void start(){
         server.start();
+    }
+
+    public void stop(){
+        server.stop(0);
+    }
+
+    public int getPort(){
+        return server.getAddress().getPort();
     }
 }
