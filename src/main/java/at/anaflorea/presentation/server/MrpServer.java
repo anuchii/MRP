@@ -3,31 +3,31 @@ package at.anaflorea.presentation.server;
 import com.sun.net.httpserver.HttpServer;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.InetSocketAddress;
-import java.nio.charset.StandardCharsets;
 import java.util.concurrent.Executors;
 
 public class MrpServer {
     private final HttpServer server;
+    private final Router router = new Router();
+
 
     public MrpServer(int port) throws IOException {
         server = HttpServer.create(new InetSocketAddress(port), 0);
-
-        server.createContext("/api", exchange -> {
-           String json ="{\"method\":\"" +exchange.getRequestMethod()
-                   + "\",\"path\":\"" +exchange.getRequestURI().getPath() + "\"}";
-           byte[] bytes = json.getBytes(StandardCharsets.UTF_8);
-
-           exchange.getResponseHeaders().set("Content-Type", "application/json");
-           exchange.sendResponseHeaders(200, bytes.length);
-           try(OutputStream outputStream = exchange.getResponseBody()){
-               outputStream.write(bytes);
-           }
-        });
-        server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
+    registerRoutes();
+    server.createContext("/", router);
+    server.setExecutor(Executors.newFixedThreadPool(10));
     }
 
+    private void registerRoutes() {
+        router.get("/api/health", req ->
+                Response.json(HttpStatus.OK, "{\"status\":\"ok\"}"));
+
+        router.get("/api/hello/{name}", req ->
+                Response.text(HttpStatus.OK, "Hallo " + req.getPathParam("name")));
+
+        router.post("/api/echo", req ->
+                Response.text(HttpStatus.OK, req.getBody()));
+    }
     public void start(){
         server.start();
     }
