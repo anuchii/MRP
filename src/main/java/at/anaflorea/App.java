@@ -4,17 +4,18 @@ package at.anaflorea;
 import at.anaflorea.model.Game;
 import at.anaflorea.model.Movie;
 import at.anaflorea.model.Series;
+import at.anaflorea.presentation.server.MrpServer;
+
+import java.io.IOException;
 
 public class App {
-    public static void main(String[] args) {
-        System.out.println("Movie:");
-        Movie movie1 = Movie.builder().title("Spooky mooooovieeee").ageRestriction(18).build();
-        System.out.println(movie1.hasValidAgeRestriction());
-        System.out.println("Movie-Ende \n");
-        Game game1 = Game.builder().title("GTA12").ageRestriction(16).build();
-        System.out.println(game1.hasValidAgeRestriction());
-
-        Series serie1 = Series.builder().title("Grey's Anatomy").ageRestriction(21).build();
-        System.out.println(serie1.hasValidAgeRestriction());
+    public static void main(String[] args)  {
+        try {
+            new MrpServer(8080).start();
+        } catch (IOException e) {
+            System.err.println("Server konnte nicht starten: " +e.getMessage());
+            System.exit(1);
+        }
+        System.out.println("MRP läuft auf http://localhost:8080");
     }
 }
