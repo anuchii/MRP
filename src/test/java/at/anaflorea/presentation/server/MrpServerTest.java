@@ -19,13 +19,16 @@ class MrpServerTest {
 
     @BeforeAll
     static void startServer() throws Exception {
-        server = new MrpServer(PORT);
+        Router router = new Router();
+        router.get("/api/health", req -> Response.json(HttpStatus.OK, "{\"status\":\"ok\"}"));
+
+        server = new MrpServer(PORT, router);
         server.start();
     }
 
     @AfterAll
     static void stopServer() {
-        server.stop();   // nur falls dein MrpServer so eine Methode hat
+        server.stop();
     }
 
     @Test
@@ -39,5 +42,29 @@ class MrpServerTest {
 
         // Server lebt und hat keinen internen Fehler geworfen
         assertTrue(response.statusCode() < 500, "Status war " + response.statusCode());
+    }
+
+    @Test
+    void bekannteRouteLiefert200() throws Exception {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + PORT + "/api/health"))
+                .GET()
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+        assertEquals(200, response.statusCode());
+    }
+
+    @Test
+    void unbekannteRouteLiefert404() throws Exception {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + PORT + "/gibtsnicht"))
+                .GET()
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+        assertEquals(404, response.statusCode());
     }
 }
