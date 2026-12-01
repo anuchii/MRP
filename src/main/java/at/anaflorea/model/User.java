@@ -11,7 +11,7 @@ import java.util.UUID;
 @Getter
 public class User {
     @Builder.Default
-    private UUID id = UUID.randomUUID();
+    private final UUID id = UUID.randomUUID();
 
     private String username;
 
@@ -20,7 +20,6 @@ public class User {
     private String email;
     @Setter
     private Genre favoriteGenre;
-
 
 
 }

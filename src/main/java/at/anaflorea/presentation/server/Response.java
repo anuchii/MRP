@@ -1,8 +1,11 @@
 package at.anaflorea.presentation.server;
 
+import lombok.Getter;
+
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+@Getter
 public class Response {
 
     private final HttpStatus status;
@@ -38,15 +41,4 @@ public class Response {
         return this;
     }
 
-    public HttpStatus getStatus() {
-        return status;
-    }
-
-    public String getBody() {
-        return body;
-    }
-
-    public Map<String, String> getHeaders() {
-        return headers;
-    }
 }
