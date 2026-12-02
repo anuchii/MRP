@@ -5,7 +5,7 @@ public enum HttpMethod {
 
     public static HttpMethod from(String value) {
         try {
-            return HttpMethod.valueOf(value.toUpperCase());
+            return valueOf(value.toUpperCase());
         } catch (IllegalArgumentException e) {
             return null;
         }

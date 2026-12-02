@@ -44,6 +44,7 @@ public class UserService {
         return Optional.ofNullable(tokens.get(authHeader.substring("Bearer ".length())));
     }
 
+    @SuppressWarnings("PMD.UnusedPrivateMethod")
     private String createToken(User user) {
         String token = user.getUsername() + "-mrpToken";
         tokens.put(token, user);
