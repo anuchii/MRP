@@ -125,3 +125,8 @@ Weitere Dateien:
 Ich habe Claude (Anthropic) als Lernhilfe verwendet: für Erklärungen (z. B. JDBC, Dependency Injection, PMD),
 für die Fehlersuche und für Code-Vorschläge, vor allem bei den Repositories und der Postman-Collection.
 Den Code habe ich selbst eingebaut, getestet und kann ihn erklären.
+- Ich konnte mir am Anfang schwer vorstellen, wie ein HTTP-Server funktioniert. Deshalb habe ich kleine Teile nacheinander gebaut: zuerst den Server, dann den Router, dann die Controller.
+- Ich musste den Unterschied zwischen Docker und Docker Compose erst lernen.
+- Ich kenne IntelliJ noch nicht gut genug. Ich habe oft Zeit gebraucht, um Funktionen zu finden.
+- Beim Testen lief noch ein alter Server auf Port 8080. Deshalb haben die neuen Routen scheinbar nicht funktioniert. Gelernt: Vor jedem Neustart den alten Server stoppen.
+- Ein Fehler in `Json.read()` wurde einfach verschluckt. Ich habe nur „Ungültige Media-Daten“ gesehen, aber nicht den Grund. Jetzt wird die Fehlermeldung in der Konsole ausgegeben.
