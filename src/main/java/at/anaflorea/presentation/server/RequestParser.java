@@ -40,7 +40,7 @@ public class RequestParser {
         Map<String, String> result = new HashMap<>();
         for (Map.Entry<String, List<String>> entry : exchange.getRequestHeaders().entrySet()) {
             if (!entry.getValue().isEmpty()) {
-                result.put(entry.getKey().toLowerCase(), entry.getValue().get(0));
+                result.put(entry.getKey().toLowerCase(), entry.getValue().getFirst());
             }
         }
         return result;

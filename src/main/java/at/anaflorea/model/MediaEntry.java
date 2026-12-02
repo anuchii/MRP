@@ -13,7 +13,7 @@ import java.util.UUID;
 @SuperBuilder
 public abstract class MediaEntry {
     @Builder.Default
-    private UUID id = UUID.randomUUID();
+    private final UUID id = UUID.randomUUID();
     @Setter
     private String title;
     @Setter

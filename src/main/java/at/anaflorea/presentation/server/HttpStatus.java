@@ -1,5 +1,8 @@
 package at.anaflorea.presentation.server;
 
+import lombok.Getter;
+
+@Getter
 public enum HttpStatus {
     OK(200, "OK"),
     CREATED(201, "Created"),
@@ -20,11 +23,4 @@ public enum HttpStatus {
         this.reason = reason;
     }
 
-    public int getCode() {
-        return code;
-    }
-
-    public String getReason() {
-        return reason;
-    }
 }
