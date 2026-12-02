@@ -1,4 +1,6 @@
 package at.anaflorea;
+
+import at.anaflorea.dal.Database;
 import at.anaflorea.dal.MediaRepository;
 import at.anaflorea.dal.UserRepository;
 import at.anaflorea.presentation.controller.MediaController;
@@ -7,6 +9,7 @@ import at.anaflorea.presentation.server.MrpServer;
 import at.anaflorea.presentation.server.Router;
 import at.anaflorea.service.MediaService;
 import at.anaflorea.service.UserService;
+
 import java.io.IOException;
 
 public class App {
@@ -14,9 +17,10 @@ public class App {
         int port = readPort();
 
         // Data Access Layer
-        UserRepository userRepository = new UserRepository();
-        MediaRepository mediaRepository = new MediaRepository();
-
+        Database database = new Database(
+                "jdbc:postgresql://localhost:5433/mrp", "mrp", "mrp");
+        UserRepository userRepository = new UserRepository(database);
+        MediaRepository mediaRepository = new MediaRepository(database);
         // Business Layer
         UserService userService = new UserService(userRepository);
         MediaService mediaService = new MediaService(mediaRepository);
@@ -28,12 +32,12 @@ public class App {
         // Routen registrieren
         Router router = new Router();
         router.post("/api/users/register", userController::register);
-        router.post("/api/users/login",    userController::login);
+        router.post("/api/users/login", userController::login);
 
-        router.get   ("/api/media",           mediaController::getAll);
-        router.post  ("/api/media",           mediaController::create);
-        router.get   ("/api/media/{mediaId}", mediaController::getById);
-        router.put   ("/api/media/{mediaId}", mediaController::update);
+        router.get("/api/media", mediaController::getAll);
+        router.post("/api/media", mediaController::create);
+        router.get("/api/media/{mediaId}", mediaController::getById);
+        router.put("/api/media/{mediaId}", mediaController::update);
         router.delete("/api/media/{mediaId}", mediaController::delete);
 
         try {
@@ -44,6 +48,7 @@ public class App {
             System.exit(1);
         }
     }
+
     private static int readPort() {
         String portEnv = System.getenv("MRP_PORT");
         if (portEnv == null || portEnv.isBlank()) {
