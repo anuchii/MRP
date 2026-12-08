@@ -2,12 +2,13 @@ package at.anaflorea.service;
 
 import at.anaflorea.dal.UserRepository;
 import at.anaflorea.model.User;
+import at.anaflorea.security.Authenticator;
 import at.anaflorea.security.PasswordHasher;
 import at.anaflorea.security.TokenService;
 
 import java.util.Optional;
 
-public class UserService {
+public class UserService implements Authenticator {
     private final UserRepository userRepository;
     private final TokenService tokenService;
     private final PasswordHasher passwordHasher;
@@ -39,6 +40,7 @@ public class UserService {
     }
 
     // TODO: "Bearer "-Parsing ist ein HTTP-Detail -> gehört in den Controller
+    @Override
     public Optional<User> authenticate(String authHeader) {
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             return Optional.empty();
