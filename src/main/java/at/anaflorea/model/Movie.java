@@ -3,7 +3,7 @@ package at.anaflorea.model;
 import lombok.experimental.SuperBuilder;
 
 @SuperBuilder
-public class Movie extends MediaEntry {
+public final class Movie extends MediaEntry {
 
 
     @Override
