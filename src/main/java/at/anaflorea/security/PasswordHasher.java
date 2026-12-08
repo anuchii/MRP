@@ -6,6 +6,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 
 public class PasswordHasher {
+    //TODO: BCRYPt statt SHA256 ohne Salt
     public String hash(String password) {
         try {
             byte[] digest = MessageDigest.getInstance("SHA-256")

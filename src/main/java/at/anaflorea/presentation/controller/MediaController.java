@@ -21,6 +21,7 @@ public class MediaController {
         this.userService = userService;
     }
 
+    // TODO: Token-Prüfung zentral im Router statt am Anfang jeder Methode (Wiederholung)
     public Response getAll(Request request) {
         if (currentUser(request).isEmpty()) {
             return unauthorized();
@@ -60,6 +61,7 @@ public class MediaController {
         if (existing == null) {
             return notFound();
         }
+        // TODO: Ersteller-Regel ist Geschäftslogik -> in den MediaService verschieben
         if (!mediaService.isCreator(existing, user)) {
             return Response.error(HttpStatus.FORBIDDEN, "Nur der Ersteller darf das ändern");
         }
@@ -81,6 +83,7 @@ public class MediaController {
         if (existing == null) {
             return notFound();
         }
+        // TODO: Ersteller-Regel ist Geschäftslogik -> in den MediaService verschieben
         if (!mediaService.isCreator(existing, user)) {
             return Response.error(HttpStatus.FORBIDDEN, "Nur der Ersteller darf das löschen");
         }

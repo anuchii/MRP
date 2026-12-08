@@ -38,6 +38,7 @@ public class UserService {
                 .map(tokenService::createToken);
     }
 
+    // TODO: "Bearer "-Parsing ist ein HTTP-Detail -> gehört in den Controller
     public Optional<User> authenticate(String authHeader) {
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             return Optional.empty();

@@ -19,6 +19,7 @@ public class App {
         int port = readPort();
 
         // Data Access Layer
+        // TODO: DB-Parameter über Umgebungsvariablen (angefangen, liegt im git stash)
         Database database = new Database(
                 "jdbc:postgresql://localhost:5433/mrp", "mrp", "mrp");
         UserRepository userRepository = new UserRepository(database);
