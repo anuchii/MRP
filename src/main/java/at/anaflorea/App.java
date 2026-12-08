@@ -7,6 +7,8 @@ import at.anaflorea.presentation.controller.MediaController;
 import at.anaflorea.presentation.controller.UserController;
 import at.anaflorea.presentation.server.MrpServer;
 import at.anaflorea.presentation.server.Router;
+import at.anaflorea.security.PasswordHasher;
+import at.anaflorea.security.TokenService;
 import at.anaflorea.service.MediaService;
 import at.anaflorea.service.UserService;
 
@@ -21,8 +23,11 @@ public class App {
                 "jdbc:postgresql://localhost:5433/mrp", "mrp", "mrp");
         UserRepository userRepository = new UserRepository(database);
         MediaRepository mediaRepository = new MediaRepository(database);
+        // Security
+        TokenService tokenService = new TokenService();
+        PasswordHasher passwordHasher = new PasswordHasher();
         // Business Layer
-        UserService userService = new UserService(userRepository);
+        UserService userService = new UserService(userRepository, tokenService, passwordHasher);
         MediaService mediaService = new MediaService(mediaRepository);
 
         // Presentation Layer
