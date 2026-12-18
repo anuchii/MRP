@@ -56,10 +56,15 @@ public class App {
     }
 
     private static int readPort() {
-        String portEnv = System.getenv("MRP_PORT");
-        if (portEnv == null || portEnv.isBlank()) {
-            return 8080;
-        }
+        String portEnv = env("MRP_PORT", "8080");
         return Integer.parseInt(portEnv);
+    }
+
+    private static String env(String name, String defaultValue) {
+        String value = System.getenv(name);
+        if (value == null || value.isBlank()) {
+            return defaultValue;
+        }
+        return value;
     }
 }
