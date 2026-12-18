@@ -11,7 +11,7 @@ import java.util.UUID;
 
 @Getter
 @SuperBuilder
-public abstract class MediaEntry {
+public abstract sealed class MediaEntry permits Movie, Game, Series {
     @Builder.Default
     private final UUID id = UUID.randomUUID();
     @Setter

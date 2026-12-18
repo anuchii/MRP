@@ -3,9 +3,8 @@ package at.anaflorea.model;
 import lombok.experimental.SuperBuilder;
 
 @SuperBuilder
-public class Game extends MediaEntry {
-
-
+public final class Game extends MediaEntry {
+    
     @Override
     protected AgeRatingSystem getAgeRatingSystem() {
         return AgeRatingSystem.PEGI;

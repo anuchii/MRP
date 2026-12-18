@@ -6,21 +6,22 @@ import at.anaflorea.model.User;
 import at.anaflorea.presentation.server.HttpStatus;
 import at.anaflorea.presentation.server.Request;
 import at.anaflorea.presentation.server.Response;
+import at.anaflorea.security.Authenticator;
 import at.anaflorea.service.MediaService;
-import at.anaflorea.service.UserService;
 
 import java.util.Optional;
 import java.util.UUID;
 
 public class MediaController {
     private final MediaService mediaService;
-    private final UserService userService;
+    private final Authenticator authenticator;
 
-    public MediaController(MediaService mediaService, UserService userService) {
+    public MediaController(MediaService mediaService, Authenticator authenticator) {
         this.mediaService = mediaService;
-        this.userService = userService;
+        this.authenticator = authenticator;
     }
 
+    // TODO: Token-Prüfung zentral im Router statt am Anfang jeder Methode (Wiederholung)
     public Response getAll(Request request) {
         if (currentUser(request).isEmpty()) {
             return unauthorized();
@@ -60,6 +61,7 @@ public class MediaController {
         if (existing == null) {
             return notFound();
         }
+        // TODO: Ersteller-Regel ist Geschäftslogik -> in den MediaService verschieben
         if (!mediaService.isCreator(existing, user)) {
             return Response.error(HttpStatus.FORBIDDEN, "Nur der Ersteller darf das ändern");
         }
@@ -81,6 +83,7 @@ public class MediaController {
         if (existing == null) {
             return notFound();
         }
+        // TODO: Ersteller-Regel ist Geschäftslogik -> in den MediaService verschieben
         if (!mediaService.isCreator(existing, user)) {
             return Response.error(HttpStatus.FORBIDDEN, "Nur der Ersteller darf das löschen");
         }
@@ -89,7 +92,7 @@ public class MediaController {
     }
 
     private Optional<User> currentUser(Request request) {
-        return userService.authenticate(request.getHeader("Authorization"));
+        return authenticator.authenticate(request.getHeader("Authorization"));
     }
 
     private Optional<MediaEntry> findMedia(Request request) {
