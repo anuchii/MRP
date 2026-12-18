@@ -125,3 +125,8 @@ Weitere Dateien:
 Ich habe Claude (Anthropic) als Lernhilfe verwendet: für Erklärungen (z. B. JDBC, Dependency Injection, PMD),
 für die Fehlersuche und für Code-Vorschläge, vor allem bei den Repositories und der Postman-Collection.
 Den Code habe ich selbst eingebaut, getestet und kann ihn erklären.
+
+# 06.12.2026
+
+- Die Datenbank-Verbindungsparameter könnten über Umgebungsvariablen konfiguriert werden. --> dieser Punkt der
+  Verbesserung machen. 
