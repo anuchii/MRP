@@ -4,15 +4,16 @@ import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 public record Route(HttpMethod method, String pattern, RouteHandler handler) {
 
-    public Map<String, String> match(String path) {
+    public Optional<Map<String, String>> match(String path) {
         String[] patternParts = pattern.split("/");
         String[] pathParts = path.split("/");
 
         if (patternParts.length != pathParts.length) {
-            return null;
+            return Optional.empty();
         }
 
         Map<String, String> params = new HashMap<>();
@@ -24,9 +25,9 @@ public record Route(HttpMethod method, String pattern, RouteHandler handler) {
                 String name = p.substring(1, p.length() - 1);
                 params.put(name, URLDecoder.decode(actual, StandardCharsets.UTF_8));
             } else if (!p.equals(actual)) {
-                return null;
+                return Optional.empty();
             }
         }
-        return params;
+        return Optional.of(params);
     }
 }
