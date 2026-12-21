@@ -145,7 +145,7 @@ Ab 18.12.2026 werden sie direkt mitgeschrieben.
 | 10.12.2026     | Stash und Arbeitsstand geprüft, Protokoll zurückgeholt, Ziele gesetzt                                                    | – (kein Commit)                      | –           | 0:45                                               |
 | 18.12.2026     | Lektor-Feedback auswerten, Git aufräumen, Zeiterfassung anlegen, Planung fürs Final                                      | 13:47 → 14:20                        | 0:33        | 1:04 (13:20–14:24)                                 |
 | 19.12.2026     | RouteTest repariert, Arbeitsplan und Kanban-Board erstellt                                                               | – (kein Commit)                      | –           | 1:00 (17:30–18:30)                                 |
-| 21.12.2026     | Restliche 4 RouteTests geschrieben, `Route.match` auf `Optional` umgestellt                                              | 12:57 → 12:59                        | 0:02        | 2:10 (10:50–13:00)                                 |
+| 21.12.2026     | Restliche 4 RouteTests geschrieben, `Route.match` auf `Optional` umgestellt                                              | 12:57 → 12:59                        | 0:02        | 2:10 (10:50–13:33)                                 |
 | **Summe**      |                                                                                                                          |                                      | **20:58**   | **46:29**                                          |
 
 **Info:** Die Zeiterfassung habe ich nicht von Anfang an geführt. Da ich aber von Beginn an
