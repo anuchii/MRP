@@ -126,7 +126,61 @@ Ich habe Claude (Anthropic) als Lernhilfe verwendet: für Erklärungen (z. B. JD
 für die Fehlersuche und für Code-Vorschläge, vor allem bei den Repositories und der Postman-Collection.
 Den Code habe ich selbst eingebaut, getestet und kann ihn erklären.
 
-# 06.12.2026
+## 6. Zeiterfassung
 
-- Die Datenbank-Verbindungsparameter könnten über Umgebungsvariablen konfiguriert werden. --> dieser Punkt der
-  Verbesserung machen. 
+Zeiten bis 18.12.2026 sind nachträglich geschätzt (anhand der Commit-Zeiten in der Git-History).
+Ab 18.12.2026 werden sie direkt mitgeschrieben.
+
+| Datum          | Aufgabe                                                                                                                  | Git-Zeiten (erster → letzter Commit) | Git-Stunden | Stunden (bis 10.12. geschätzt, ab 18.12. gemessen) |
+|----------------|--------------------------------------------------------------------------------------------------------------------------|--------------------------------------|-------------|----------------------------------------------------|
+| vor 10.11.2026 | Vorbereitung: Spezifikation gelesen, Vorgehen geplant, Schichtenarchitektur und Lombok angesehen (verteilt auf 2–3 Tage) | – (kein Commit)                      | –           | 8:00                                               |
+| 10.11.2026     | Repository anlegen, Maven-Projekt, Lombok einrichten                                                                     | 21:38 → 23:40                        | 2:02        | 3:30                                               |
+| 11.11.2026     | Modell `MediaEntry` (Builder, Defaults), `AgeRatingSystem`, Schichtenstruktur                                            | 10:16 → 13:42                        | 3:26        | 6:30                                               |
+| 13.11.2026     | Altersfreigabe-Validierung, CI (GitHub Actions), `User`/`Rating`-Modell, Docker + PostgreSQL mit Schema                  | 14:25 → 20:14                        | 5:49        | 7:49                                               |
+| 29.11.2026     | HTTP-Server, Router, Request/Response, DTOs, Repositories, Services                                                      | 13:31 → 16:42                        | 3:11        | 5:11                                               |
+| 01.12.2026     | Controller, JSON-Helfer, Verdrahtung in `App`                                                                            | 20:28 → 20:36 (gesammelt committet)  | 0:08        | 0:30                                               |
+| 02.12.2026     | PMD, Persistenz über JDBC, Postman-Collection, Protokoll                                                                 | 20:31 → 20:48 (gesammelt committet)  | 0:17        | 0:30                                               |
+| 06.12.2026     | Feedback zur Zwischenabgabe gelesen, nächste Schritte notiert                                                            | – (kein Commit)                      | –           | 2:00                                               |
+| 08.12.2026     | SOLID-Aufgaben (SRP, sealed Hierarchie, Code Smells, ISP)                                                                | 17:00 → 22:30                        | 5:30        | 7:30                                               |
+| 10.12.2026     | Stash und Arbeitsstand geprüft, Protokoll zurückgeholt, Ziele gesetzt                                                    | – (kein Commit)                      | –           | 0:45                                               |
+| 18.12.2026     | Lektor-Feedback auswerten, Git aufräumen, Zeiterfassung anlegen, Planung fürs Final                                      | 13:47 → 14:20                        | 0:33        | 1:04 (13:20–14:24)                                 |
+| 19.12.2026     | RouteTest repariert, Arbeitsplan und Kanban-Board erstellt                                                               | – (kein Commit)                      | –           | 1:00 (17:30–18:30)                                 |
+| 21.12.2026     | Restliche 4 RouteTests geschrieben, `Route.match` auf `Optional` umgestellt                                              | 12:57 → 12:59                        | 0:02        | 2:10 (10:50–13:00)                                 |
+| **Summe**      |                                                                                                                          |                                      | **20:58**   | **46:29**                                          |
+
+**Info:** Die Zeiterfassung habe ich nicht von Anfang an geführt. Da ich aber von Beginn an
+sauber mit Git gearbeitet habe, habe ich die Commit-Zeiten als Grundlage für meine Schätzung verwendet.
+Die Spalte „Git-Stunden“ zeigt die Zeit zwischen dem ersten und dem letzten Commit eines Tages.
+Vor dem ersten Commit habe ich aber bereits gearbeitet, gelesen und recherchiert. Deshalb ist die
+geschätzte Zeit meist höher als die Git-Zeit. An Tagen mit „gesammelt committet“ wurde die Arbeit
+vorher erledigt und erst am Ende in mehreren Commits gespeichert. Ab dem 18.12.2026 erfasse ich
+meine Zeiten direkt.
+---
+
+## 7. Notizen des Tages
+
+### 06.12.2026
+
+- Feedback zur Zwischenabgabe: Die Datenbank-Verbindungsparameter sollen über Umgebungsvariablen
+  konfiguriert werden, statt fest im Code zu stehen.
+- Entscheidung: Diesen Punkt setze ich als Nächstes um.
+
+### 10.12.2026
+
+- Meinen Git-Stash angesehen, um den letzten Arbeitsstand nachzuvollziehen. Die Änderungen hatte ich
+  gestasht, weil sie für die Zwischenabgabe noch nicht fertig waren.
+- Die Änderungen am Protokoll aus dem Stash zurückgeholt.
+- Nächstes Ziel: die fehlenden Must-Haves der Final-Checkliste (vor allem mindestens 20 Unit-Tests).
+
+### 18.12.2026
+
+- Lektor-Feedback zur Zwischenabgabe durchgearbeitet und mit der Final-Checkliste abgeglichen.
+- Git-Stand geprüft (`git status`, Branches, Stashes) und offene Änderungen sauber committet:
+    - `.gitignore`: `.idea/` explizit als Ordner ignoriert
+    - `App.java`: Hilfsmethode `env(...)` zum Lesen von Umgebungsvariablen mit Default-Wert
+- Prioritäten für das Final festgelegt:
+    1. Branch `SOLID-tasks` per Pull Request nach `main` mergen
+    2. Repository-Interfaces einführen (bessere Testbarkeit, Lektor-Feedback)
+    3. Lektor-Fixes (Token, Passwort-Hashing mit Salt, Validierung, Umgebungsvariablen) jeweils mit Unit-Tests
+    4. Fehlende Features (Ratings, Favoriten, Suche, Empfehlungen …)
+- Der angefangene `RouteTest` ist noch nicht committet, weil er als Nächstes fertiggestellt wird.
