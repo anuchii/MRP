@@ -6,11 +6,7 @@ import com.sun.net.httpserver.HttpHandler;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 public class Router implements HttpHandler {
 
@@ -20,10 +16,21 @@ public class Router implements HttpHandler {
         routes.add(new Route(method, pattern, handler));
     }
 
-    public void get(String pattern, RouteHandler handler)    { add(HttpMethod.GET, pattern, handler); }
-    public void post(String pattern, RouteHandler handler)   { add(HttpMethod.POST, pattern, handler); }
-    public void put(String pattern, RouteHandler handler)    { add(HttpMethod.PUT, pattern, handler); }
-    public void delete(String pattern, RouteHandler handler) { add(HttpMethod.DELETE, pattern, handler); }
+    public void get(String pattern, RouteHandler handler) {
+        add(HttpMethod.GET, pattern, handler);
+    }
+
+    public void post(String pattern, RouteHandler handler) {
+        add(HttpMethod.POST, pattern, handler);
+    }
+
+    public void put(String pattern, RouteHandler handler) {
+        add(HttpMethod.PUT, pattern, handler);
+    }
+
+    public void delete(String pattern, RouteHandler handler) {
+        add(HttpMethod.DELETE, pattern, handler);
+    }
 
     @Override
     public void handle(HttpExchange exchange) throws IOException {
@@ -44,12 +51,12 @@ public class Router implements HttpHandler {
         Set<String> allowedMethods = new LinkedHashSet<>();
 
         for (Route route : routes) {
-            Map<String, String> pathParams = route.match(path);
-            if (pathParams == null) {
+            Optional<Map<String, String>> match = route.match(path);
+            if (match.isEmpty()) {
                 continue;
             }
             if (route.method() == method) {
-                Request request = RequestParser.parse(exchange, pathParams);
+                Request request = RequestParser.parse(exchange, match.get());
                 return route.handler().handle(request);
             }
             allowedMethods.add(route.method().name());
