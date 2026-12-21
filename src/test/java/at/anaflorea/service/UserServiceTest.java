@@ -10,15 +10,18 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.quality.Strictness;
 
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.withSettings;
 
 
 @ExtendWith(MockitoExtension.class)
@@ -37,6 +40,15 @@ public class UserServiceTest {
     @BeforeEach
     void setup() {
         userService = new UserService(userRepository, tokenService, passwordHasher);
+    }
+
+    private TokenService createTokenServiceStub(User user) {
+        TokenService stub = mock(TokenService.class, withSettings().strictness(Strictness.LENIENT));
+        when(stub.findUser("gueltiger-token")).thenReturn(Optional.of(user));
+        when(stub.findUser("falscher-token")).thenReturn(Optional.empty());
+        when(stub.createToken(any(User.class)))
+                .thenAnswer(invocation -> "token-" + invocation.<User>getArgument(0).getUsername());
+        return stub;
     }
 
 
@@ -97,12 +109,23 @@ public class UserServiceTest {
     }
 
     @Test
-    @Disabled("TODO: nach der Präsentation implementieren ")
     void authenticate_validToken_returnsUser() {
+        User ana = User.builder().username("anuchii").passwordHash("iLikeCoffee").build();
+        UserService service = new UserService(userRepository, createTokenServiceStub(ana), passwordHasher);
+
+        Optional<User> result = service.authenticate("Bearer gueltiger-token");
+
+        assertTrue(result.isPresent());
+        assertEquals("anuchii", result.get().getUsername());
     }
 
     @Test
-    @Disabled("TODO: nach der Präsentation implementieren ")
     void authenticate_unknownToken_returnsEmpty() {
+        User ana = User.builder().username("anuchii").passwordHash("iLikeCoffee").build();
+        UserService service = new UserService(userRepository, createTokenServiceStub(ana), passwordHasher);
+
+        Optional<User> result = service.authenticate("Bearer falscher-token");
+
+        assertTrue(result.isEmpty());
     }
 }
